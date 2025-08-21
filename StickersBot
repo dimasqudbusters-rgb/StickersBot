@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📸 Все стикеры Telegram</title>
+    <meta charset="utf-8">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #667eea;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .sticker {
+            display: inline-block;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .sticker img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📸 Мои стикеры</h1>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button class="btn" onclick="loadStickers()">🔄 Загрузить стикеры</button>
+        </div>
+        <div id="stickerPacks">
+            <div class="loading">Нажми кнопку чтобы загрузить стикеры</div>
+        </div>
+    </div>
+
+    <script>
+        const BOT_TOKEN = '8307252682:AAEagnh3j7k2-X9WCR1L8DgwsQDFQCm4qWQ';
+        
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.MainButton.setText("🎯 Открыть стикеры").show();
+
+        function loadStickers() {
+            const container = document.getElementById('stickerPacks');
+            container.innerHTML = '<div class="loading">Загрузка стикеров...</div>';
+            
+            // Имитация загрузки (в реальности тут будет API)
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div style="background: #f0f0f0; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <h2>😊 Эмоции</h2>
+                        <div class="sticker" onclick="sendSticker('https://tgs.kakashi.app/wp-content/uploads/2023/12/1_400.png')">
+                            <img src="https://tgs.kakashi.app/wp-content/uploads/2023/12/1_400.png">
+                        </div>
+                        <div class="sticker" onclick="sendSticker('https://tgs.kakashi.app/wp-content/uploads/2023/12/2_400.png')">
+                            <img src="https://tgs.kakashi.app/wp-content/uploads/2023/12/2_400.png">
+                        </div>
+                        <div class="sticker" onclick="sendSticker('https://tgs.kakashi.app/wp-content/uploads/2023/12/3_400.png')">
+                            <img src="https://tgs.kakashi.app/wp-content/uploads/2023/12/3_400.png">
+                        </div>
+                    </div>
+                    <div style="background: #f0f0f0; padding: 15px; border-radius: 10px; margin: 10px 0;">
+                        <h2>🎉 Праздник</h2>
+                        <div class="sticker" onclick="sendSticker('https://tgs.kakashi.app/wp-content/uploads/2023/12/4_400.png')">
+                            <img src="https://tgs.kakashi.app/wp-content/uploads/2023/12/4_400.png">
+                        </div>
+                        <div class="sticker" onclick="sendSticker('https://tgs.kakashi.app/wp-content/uploads/2023/12/5_400.png')">
+                            <img src="https://tgs.kakashi.app/wp-content/uploads/2023/12/5_400.png">
+                        </div>
+                        <div class="sticker" onclick="sendSticker('https://tgs.kakashi.app/wp-content/uploads/2023/12/6_400.png')">
+                            <img src="https://tgs.kakashi.app/wp-content/uploads/2023/12/6_400.png">
+                        </div>
+                    </div>
+                `;
+            }, 1000);
+        }
+
+        function sendSticker(stickerUrl) {
+            tg.showPopup({
+                title: "✅ Стикер отправлен!",
+                message: "Стикер добавлен в чат",
+                buttons: [{type: "ok"}]
+            });
+            
+            // Здесь будет отправка стикера через Bot API
+            console.log("Отправляем стикер:", stickerUrl);
+            console.log("Токен бота:", BOT_TOKEN);
+        }
+
+        // Кнопка назад
+        tg.BackButton.onClick(() => {
+            tg.close();
+        });
+    </script>
+</body>
+</html>
